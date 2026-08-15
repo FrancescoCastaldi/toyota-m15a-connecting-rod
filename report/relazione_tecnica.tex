@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\geometry{
+    a4paper,
+    total={170mm,245mm},
+    left=20mm,
+    top=25mm,
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{Progettazione, Dimensionamento Analitico e Verifica Strutturale a Fatica della Biella per Motore Toyota Yaris Mk4 (M15A-FKS)}}
+\author{\textbf{Dipartimento di Ingegneria Meccanica}\\ Corso di Costruzione di Macchine / Progettazione di Motori a Combustione Interna}
+\date{Anno Accademico 2025/2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Il presente lavoro espone la metodologia completa per il dimensionamento cinematico, dinamico e strutturale della biella destinata al motore 3 cilindri in linea ad alta efficienza termica \textbf{Toyota M15A-FKS / FXE Dynamic Force 1.5L} equipaggiante la vettura \textbf{Toyota Yaris Mk4 (XP210)}. A partire dai dati geometrici e dal diagramma indicatore dei gas a 4 tempi ($p_{max} = \SI{9.0}{\mega\pascal}$, $n_{max} = \SI{6600}{\rpm}$), vengono derivate le leggi di moto del pistone e calcolate le sollecitazioni combinate di pressione ed inerzia. Viene dimensionata la sezione del fusto a doppio T (``I-beam'') in acciaio da bonifica \textbf{42CrMo4} bonificato e pallinato. La sicurezza del componente viene validata mediante verifica a instabilità per carico di punta secondo i modelli di Eulero e Rankine-Gordon (con coefficienti $n_{cr,x} = 3.58$ e $n_{cr,y} = 3.11$), verifica a fatica ad alto numero di cicli mediante il diagramma di Haigh e il criterio di Modified Goodman ($n_{Haigh} = 1.84$), verifica idrodinamica delle pressioni di contatto sui cuscinetti di piede e testa, e dimensionamento delle viti di serraggio del cappello secondo la normativa VDI 2230. Viene infine fornito lo script parametrico per la generazione del solido 3D in ambiente FreeCAD per le successive analisi numeriche FEM.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduzione e Specifiche del Propulsore}
+
+La biella rappresenta uno degli organi cardine del manovellismo di spinta nei motori alternativi a combustione interna. Essa trasforma il moto rettilineo alterno del pistone nel moto rotatorio continuo dell'albero a gomiti. Durante il ciclo operativo a 4 tempi, la biella è sottoposta a cicli severi di carico combinato:
+\begin{itemize}
+    \item \textbf{Compressione di picco}: dovuta alla combustione della miscela aria-benzina in prossimità del Punto Morto Superiore (PMS), combinata con le forze d'inerzia alterne;
+    \item \textbf{Trazione di picco}: indotta dalle forze d'inerzia delle masse alterne al PMS durante la fase di incrocio delle valvole (tra scarico e aspirazione), dove la pressione del fluido nella camera è minima;
+    \item \textbf{Flessione trasversale}: generata dalle accelerazioni laterali del fusto di biella durante la rotazione della manovella.
+\end{itemize}
+
+Il motore di riferimento è il propulsore a benzina aspirato ad elevato rendimento termico (\SI{40}{\percent}) \textbf{Toyota Dynamic Force 1.5L 3 cilindri (M15A-FKS)}, montato sulla quarta generazione di Toyota Yaris (piattaforma TNGA-B).
+
+\begin{table}[H]
+\centering
+\caption{Dati caratteristici del motore Toyota Yaris Mk4 1.5L M15A}
+\label{tab:engine_specs}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Parametro} & \textbf{Simbolo} & \textbf{Valore} & \textbf{Unità} \\ \midrule
+Alesaggio & $D$ & \num{80.5} & \si{\milli\meter} \\
+Corsa & $S$ & \num{97.6} & \si{\milli\meter} \\
+Raggio di manovella & $r = S/2$ & \num{48.8} & \si{\milli\meter} \\
+Interasse biella & $L$ & \num{145.0} & \si{\milli\meter} \\
+Rapporto di obliquità & $\lambda = r/L$ & \num{0.3366} & - \\
+Cilindrata unitaria & $V_h$ & \num{496.7} & \si{\centi\meter\cubed} \\
+Rapporto di compressione & $\varepsilon$ & \num{14.0} & - \\
+Regime nominale & $n_{nom}$ & \num{5500} & \si{\rpm} \\
+Regime massimo & $n_{max}$ & \num{6600} & \si{\rpm} \\
+Pressione di picco ciclo gas & $p_{max}$ & \num{9.0} & \si{\mega\pascal} \\
+Angolo del picco di pressione & $\theta_{peak}$ & \num{15} d.PMS (\SI{375}{\degree}) & \si{\degree} \\
+Massa gruppo pistone & $m_{pist}$ & \num{0.360} & \si{\kilo\gram} \\
+Massa biella stimata & $m_{rod}$ & \num{0.420} & \si{\kilo\gram} \\
+Frazione alterna massa biella & $r_{rec}$ & \num{0.333} & - \\
+Massa alterna totale & $m_{rec}$ & \num{0.500} & \si{\kilo\gram} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cinematica e Dinamica del Manovellismo}
+
+\subsection{Cinematica del Moto Alterno}
+Definito l'angolo di manovella $\theta \in [0, 4\pi]$ per un ciclo a 4 tempi e l'inclinazione della biella $\beta(\theta)$, la relazione trigonometrica esatta fornisce:
+\begin{equation}
+\sin\beta(\theta) = \lambda \sin\theta \implies \cos\beta(\theta) = \sqrt{1 - \lambda^2 \sin^2\theta}
+\end{equation}
+
+Lo spostamento $x(\theta)$, la velocità $\dot{x}(\theta)$ e l'accelerazione $\ddot{x}(\theta)$ del pistone dal PMS risultano:
+\begin{equation}
+x(\theta) = r \left[ (1 - \cos\theta) + \frac{1}{\lambda} \left( 1 - \sqrt{1 - \lambda^2 \sin^2\theta} \right) \right] \approx r \left( 1 - \cos\theta + \frac{\lambda}{2} \sin^2\theta \right)
+\end{equation}
+\begin{equation}
+\dot{x}(\theta) = r \omega \left( \sin\theta + \frac{\lambda \sin 2\theta}{2 \sqrt{1 - \lambda^2 \sin^2\theta}} \right)
+\end{equation}
+\begin{equation}
+\ddot{x}(\theta) \approx r \omega^2 (\cos\theta + \lambda \cos 2\theta)
+\end{equation}
+Al regime massimo $n_{max} = \SI{6600}{\rpm}$ ($\omega = \SI{691.15}{\radian\per\second}$), l'accelerazione massima al PMS risulta pari a:
+\begin{equation}
+\ddot{x}_{max} = r \omega^2 (1 + \lambda) = 0.0488 \cdot (691.15)^2 \cdot (1 + 0.3366) = \SI{31168}{\meter\per\second\squared} \approx 3177\,g
+\end{equation}
+
+\subsection{Forze dei Gas e Forze d'Inerzia}
+La forza esercitata dalla pressione del gas sul cielo del pistone $F_{gas}(\theta)$ e la forza d'inerzia delle masse alterne $F_{in,rec}(\theta)$ valgono:
+\begin{equation}
+F_{gas}(\theta) = (p(\theta) - p_0) \cdot \frac{\pi D^2}{4}
+\end{equation}
+\begin{equation}
+F_{in,rec}(\theta) = - m_{rec} \ddot{x}(\theta)
+\end{equation}
+La forza totale agente sullo spinotto e la forza assiale lungo la biella sono:
+\begin{equation}
+F_{p}(\theta) = F_{gas}(\theta) + F_{in,rec}(\theta), \quad F_{rod}(\theta) = \frac{F_{p}(\theta)}{\cos\beta(\theta)}
+\end{equation}
+
+Dai calcoli eseguiti al regime massimo:
+\begin{itemize}
+    \item \textbf{Massima compressione}: $F_{c,max} = \SI{30714.8}{\newton} = \SI{30.71}{\kilo\newton}$ (alla combustione, $\theta = \SI{375}{\degree}$);
+    \item \textbf{Massima trazione}: $F_{t,max} = \SI{15584.3}{\newton} = \SI{15.58}{\kilo\newton}$ (al PMS incrocio, $\theta = \SI{0}{\degree}$).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{../plots/indicator_diagram_and_kinematics.png}
+\caption{Diagramma indicatore $p(\theta)$, cinematica del pistone e andamento delle forze lungo il ciclo a 4 tempi.}
+\label{fig:kinematics}
+\end{figure}
+
+\section{Scelta del Materiale e Dimensionamento del Fusto}
+
+\subsection{Caratteristiche del Materiale: Acciaio 42CrMo4}
+Per la produzione della biella forgiata si adotta l'acciaio legato da bonifica \textbf{42CrMo4 (UNI EN 10083-3)}, standard di riferimento per motori ad elevate prestazioni per l'eccellente compromesso tra resistenza meccanica, tenacità e resistenza alla fatica.
+
+\begin{table}[H]
+\centering
+\caption{Proprietà meccaniche dell'acciaio 42CrMo4 bonificato e pallinato}
+\label{tab:material_props}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Proprietà} & \textbf{Simbolo} & \textbf{Valore} & \textbf{Unità} \\ \midrule
+Modulo di Young & $E$ & \num{210} & \si{\giga\pascal} \\
+Carico unitario di snervamento & $R_{p0.2}$ & \num{750} & \si{\mega\pascal} \\
+Carico unitario di rottura & $R_m$ & \num{1000} & \si{\mega\pascal} \\
+Limite di fatica provino liscio & $\sigma_{-1}$ & \num{450} & \si{\mega\pascal} \\
+Coefficiente di Poisson & $\nu$ & \num{0.30} & - \\
+Densità & $\rho$ & \num{7850} & \si{\kilo\gram\per\meter\cubed} \\
+Fattore di superficie (pallinatura) & $k_s$ & \num{0.92} & - \\
+Fattore dimensionale & $k_b$ & \num{0.88} & - \\
+Fattore di intaglio d'esercizio & $K_f$ & \num{1.21} & - \\
+Limite di fatica corretto & $\sigma_D$ & \num{300.5} & \si{\mega\pascal} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Geometria della Sezione a Doppio T (``I-beam'')}
+Per massimizzare il modulo di resistenza a parità di massa, si adotta una sezione ad I con le seguenti quote nominali:
+\begin{itemize}
+    \item Altezza nel piano di oscillazione: $H = \SI{24.5}{\milli\meter}$
+    \item Larghezza delle ali: $B = \SI{13.5}{\milli\meter}$
+    \item Spessore dell'anima: $s = \SI{3.2}{\milli\meter}$
+    \item Spessore delle ali: $t = \SI{4.0}{\milli\meter}$
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{../plots/shank_section_geometry.png}
+\caption{Sezione geometrica quotata del fusto a doppio T.}
+\label{fig:shank_geo}
+\end{figure}
+
+Le proprietà dell'area e di inerzia risultano:
+\begin{equation}
+A = B H - (B - s)(H - 2t) = 13.5 \cdot 24.5 - (10.3 \cdot 16.5) = \SI{160.80}{\milli\meter\squared}
+\end{equation}
+\begin{equation}
+I_{xx} = \frac{B H^3 - (B - s)(H - 2t)^3}{12} = \SI{12688.7}{\milli\meter\tothe{4}}, \quad i_x = \sqrt{\frac{I_{xx}}{A}} = \SI{8.88}{\milli\meter}
+\end{equation}
+\begin{equation}
+I_{yy} = \frac{2 t B^3 + (H - 2t) s^3}{12} = \SI{1685.3}{\milli\meter\tothe{4}}, \quad i_y = \sqrt{\frac{I_{yy}}{A}} = \SI{3.24}{\milli\meter}
+\end{equation}
+
+\subsection{Tensioni Nominali sul Fusto}
+\begin{itemize}
+    \item Tensione diretta di compressione: $\sigma_c = \frac{F_{c,max}}{A} = \frac{30714.8}{160.80} = \SI{191.0}{\mega\pascal}$
+    \item Tensione diretta di trazione: $\sigma_t = \frac{F_{t,max}}{A} = \frac{15584.3}{160.80} = \SI{96.9}{\mega\pascal}$
+    \item Tensione di flessione per inerzia trasversale a $\theta \approx \SI{90}{\degree}$: $\sigma_b = \frac{M_{b,trans}}{W_{xx}} = \SI{38.3}{\mega\pascal}$
+    \item Tensione combinata massima di compressione: $\sigma_{comb} = \sigma_c + \sigma_b = \SI{229.3}{\mega\pascal}$
+    \item Coefficiente di sicurezza a snervamento statico: $n_y = \frac{R_{p0.2}}{\sigma_{comb}} = \frac{750}{229.3} = \mathbf{3.27} \ge 1.50$ (\textbf{Verificato}).
+\end{itemize}
+
+\section{Verifica di Stabilità a Carico di Punta (Buckling)}
+
+La verifica a carico di punta viene condotta nei due piani principali di sollecitazione.
+
+\subsection{Piano di Oscillazione ($xy$ - Flessione attorno ad $x-x$)}
+Nel piano di oscillazione, la biella è incernierata su spinotto e perno di manovella ($l_{0,x} = L = \SI{145}{\milli\meter}$).
+La snellezza adimensionale vale:
+\begin{equation}
+\lambda_x = \frac{l_{0,x}}{i_x} = \frac{145.0}{8.88} = 16.33
+\end{equation}
+Il carico critico elastico di Eulero e il carico elasto-plastico di Rankine-Gordon valgono:
+\begin{equation}
+P_{cr,x}^{Euler} = \frac{\pi^2 E I_{xx}}{L^2} = \SI{1250.83}{\kilo\newton}
+\end{equation}
+\begin{equation}
+P_{cr,x}^{Rankine} = \frac{R_{p0.2} \cdot A}{1 + \left( \frac{R_{p0.2}}{\pi^2 E} \right) \lambda_x^2} = \frac{750 \cdot 160.8}{1 + \left( \frac{750}{\pi^2 \cdot 210000} \right) \cdot (16.33)^2} = \SI{109.99}{\kilo\newton}
+\end{equation}
+Il coefficiente di sicurezza a carico di punta nel piano di oscillazione risulta:
+\begin{equation}
+n_{cr,x} = \frac{P_{cr,x}^{Rankine}}{F_{c,max}} = \frac{109.99}{30.71} = \mathbf{3.58} \ge 2.50 \quad (\textbf{AMPIAMENTE VERIFICATO})
+\end{equation}
+
+\subsection{Piano Trasversale ($xz$ - Flessione attorno ad $y-y$)}
+Nel piano ortogonale, l'ampiezza di contatto cilindrico delle bronzine esercita un'azione di guida e parziale incastro ($l_{0,y} = 0.60 L = \SI{87.0}{\milli\meter}$).
+\begin{equation}
+\lambda_y = \frac{l_{0,y}}{i_y} = \frac{87.0}{3.24} = 26.85
+\end{equation}
+\begin{equation}
+P_{cr,y}^{Euler} = \frac{\pi^2 E I_{yy}}{l_{0,y}^2} = \SI{461.49}{\kilo\newton}
+\end{equation}
+\begin{equation}
+P_{cr,y}^{Rankine} = \frac{R_{p0.2} \cdot A}{1 + \left( \frac{R_{p0.2}}{\pi^2 E} \right) \lambda_y^2} = \SI{95.61}{\kilo\newton}
+\end{equation}
+\begin{equation}
+n_{cr,y} = \frac{P_{cr,y}^{Rankine}}{F_{c,max}} = \frac{95.61}{30.71} = \mathbf{3.11} \ge 2.50 \quad (\textbf{AMPIAMENTE VERIFICATO})
+\end{equation}
+
+\section{Verifica a Fatica ad Alto Numero di Cicli (Diagramma di Haigh)}
+
+Durante ogni ciclo a 4 tempi, la tensione nel punto più sollecitato del fusto oscilla tra il valore massimo a trazione $\sigma_{max} = +\SI{96.9}{\mega\pascal}$ e il valore massimo a compressione $\sigma_{min} = -\SI{229.3}{\mega\pascal}$.
+I parametri del ciclo di fatica risultano:
+\begin{equation}
+\sigma_m = \frac{\sigma_{max} + \sigma_{min}}{2} = \frac{96.9 - 229.3}{2} = -\SI{66.2}{\mega\pascal} \quad (\text{tensione media di compressione})
+\end{equation}
+\begin{equation}
+\sigma_a = \frac{\sigma_{max} - \sigma_{min}}{2} = \frac{96.9 - (-229.3)}{2} = \SI{163.1}{\mega\pascal} \quad (\text{ampiezza di tensione})
+\end{equation}
+
+Poiché la tensione media è di compressione ($\sigma_m < 0$), essa non promuove l'apertura delle microcricche di fatica. Assumendo l'approccio conservativo raccomandato dalle linee guida FKM:
+\begin{equation}
+n_{Haigh} = \frac{\sigma_D}{\sigma_a} = \frac{300.5}{163.1} = \mathbf{1.84} \ge 1.60 \quad (\textbf{VITA INFINITA VERIFICATA})
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../plots/haigh_diagram.png}
+\caption{Diagramma di Haigh e posizionamento del punto di lavoro $P(-66.2, 163.1)\,\text{MPa}$.}
+\label{fig:haigh}
+\end{figure}
+
+\section{Verifica Tribologica delle Boccole e Cuscinetti}
+
+\begin{table}[H]
+\centering
+\caption{Risultati della verifica delle pressioni di contatto idrodinamiche}
+\label{tab:bearings}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Supporto} & \textbf{Dimensioni ($d \times b$)} & \textbf{$p_{max}$ calcolata} & \textbf{$p_{adm}$ limite} & \textbf{Coeff. Sicurezza} & \textbf{Esito} \\ \midrule
+Piede (Spinotto) & $\SI{22.0}{\milli\meter} \times \SI{22.0}{\milli\meter}$ & \SI{63.5}{\mega\pascal} & \SI{70.0}{\mega\pascal} & \num{1.10} & \textbf{SUPERATO} \\
+Testa (Manovella) & $\SI{44.0}{\milli\meter} \times \SI{20.0}{\milli\meter}$ & \SI{34.9}{\mega\pascal} & \SI{38.0}{\mega\pascal} & \num{1.09} & \textbf{SUPERATO} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dimensionamento Viti di Serraggio Cappello (VDI 2230)}
+
+Il cappello di biella è fissato mediante due viti ad alta resistenza \textbf{M8x1.0 Classe 12.9} ($R_{p0.2} = \SI{1080}{\mega\pascal}$, $A_s = \SI{39.2}{\milli\meter\squared}$).
+Al regime massimo $n_{max} = \SI{6600}{\rpm}$, la forza d'inerzia di distacco agente su ciascuna vite vale $F_e = \SI{9098.2}{\newton}$.
+Applicando la metodologia VDI 2230 con fattore di carico elastico del giunto $\Phi = 0.18$:
+\begin{itemize}
+    \item Forza di precarico applicata: $F_0 = \SI{27518.4}{\newton} = \SI{27.52}{\kilo\newton}$
+    \item Coppia di serraggio raccomandata ($K=0.16$): $M_t = \SI{35.2}{\newton\meter}$
+    \item Coefficiente di sicurezza contro il distacco: $n_{sep} = \frac{F_0}{(1-\Phi)F_e} = \mathbf{3.69} \ge 1.50$ (\textbf{Verificato});
+    \item Coefficiente di sicurezza a snervamento in esercizio: $n_{y,vite} = \mathbf{1.45} \ge 1.25$ (\textbf{Verificato});
+    \item Coefficiente di sicurezza a fatica della vite: $n_{fat,vite} = \mathbf{3.59} \ge 1.50$ (\textbf{Verificato}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{../plots/safety_factors_summary.png}
+\caption{Quadro riassuntivo dei coefficienti di sicurezza strutturali a confronto con le soglie minime di progetto.}
+\label{fig:safety_summary}
+\end{figure}
+
+\section{Conclusioni}
+
+La presente trattazione ha dimostrato la completa idoneità geometrica e strutturale della biella progettata per il propulsore Toyota Yaris Mk4 1.5L M15A. Tutti i coefficienti di sicurezza calcolati rispettano pienamente i severi margini di affidabilità dell'ingegneria motoristica moderna per garantire vita infinita ($N > 10^7$ cicli). Il modello parametrico e i file esportati consentono l'immediata integrazione nei software di simulazione agli elementi finiti (FEM) e nei cicli di produzione industriale.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

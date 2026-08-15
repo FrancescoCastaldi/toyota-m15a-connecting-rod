@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or technical design dataset in your research or coursework, please cite it as below."
+title: "Analytical Sizing, Dynamic Analysis, and CAD/FEM Design of an Internal Combustion Engine Connecting Rod for Toyota Yaris Mk4"
+version: 1.0.0
+date-released: 2026-08-15
+repository-code: "https://github.com/academic-projects/toyota-yaris-mk4-connecting-rod-design"
+license: MIT
+keywords:
+  - connecting-rod
+  - internal-combustion-engine
+  - mechanical-engineering
+  - toyota-yaris-mk4
+  - m15a-engine
+  - fatigue-analysis
+  - buckling-instability
+  - machine-design
+  - academic-project
+authors:
+  - family-names: "Progetto"
+    given-names: "Accademico"
+    affiliation: "Department of Mechanical Engineering"
+abstract: >
+  A complete, open-source, and reproducible academic framework for the analytical
+  kinematic, dynamic, structural, fatigue (Haigh/Goodman), and buckling sizing of a connecting rod
+  specifically designed for the 1.5L Dynamic Force 3-cylinder M15A engine of the Toyota Yaris Mk4.
+  Includes parametric CAD models, analytical calculation modules, and complete LaTeX documentation.
