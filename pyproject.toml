@@ -3,14 +3,15 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "yaris-connecting-rod"
+name = "toyota-m15a-connecting-rod"
 version = "1.0.0"
 authors = [
-  { name="Academic Engineering Team", email="academic@engineering.edu" },
+  { name="Francesco Castaldi", email="castaldi.francesco.fc@gmail.com" },
 ]
-description = "Analytical Sizing, Dynamic Analysis, and CAD/FEM Design of an ICE Connecting Rod for Toyota Yaris Mk4"
+description = "Toyota M15A Dynamic Force (Yaris Mk4) High-Performance Connecting Rod Engineering Design, ISO GPS CAD Drafting & Structural Kinematics Package"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
+license = { text = "MIT" }
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",

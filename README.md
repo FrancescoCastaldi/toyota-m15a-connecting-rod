@@ -1,11 +1,12 @@
-# Progettazione e Calcolo Meccanico della Biella per Motore Toyota Yaris Mk4 (M15A-FKS / FXE)
+# Toyota M15A Dynamic Force — High-Performance Connecting Rod Engineering Design & ISO GPS CAD Package
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code Style: Academic](https://img.shields.io/badge/standard-Academic%20FAIR-green.svg)](CITATION.cff)
-[![Build Status: Passing](https://img.shields.io/badge/pytest-passing-brightgreen.svg)](tests/)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![CAD Standard: ISO GPS](https://img.shields.io/badge/CAD%20Standard-ISO%20GPS%20%2F%201101-success.svg)]()
+[![Repository: GitHub](https://img.shields.io/badge/GitHub-toyota--m15a--connecting--rod-blue?logo=github)](https://github.com/FrancescoCastaldi/toyota-m15a-connecting-rod)
 
-Repository accademica e scientifica per il dimensionamento analitico, la verifica strutturale a fatica, l'instabilità elastica (carico di punta), la tribologia dei cuscinetti e la modellazione parametrica CAD/FEM di una biella per il motore **Toyota M15A Dynamic Force 1.5L** (montato su **Toyota Yaris Mk4 - XP210**), con supporto estendibile al propulsore turbocompresso **G16E-GTS** (GR Yaris).
+Progettazione esecutiva industriale e accademica, dimensionamento analitico, cinematica/dinamica ciclo 720°, verifiche a carico di punta (Euler/Rankine), fatica infinita (Haigh/Goodman), calcolo bulloneria (VDI 2230) e messa in tavola 2D/3D (ISO GPS, DXF, STL, STEP, WebGL Viewer) per la **biella del motore Toyota 1.5L Dynamic Force Inline-3 (M15A-FKS / M15A-FXE - Toyota Yaris Mk4 XP210)**, con supporto estendibile al propulsore turbocompresso **G16E-GTS** (GR Yaris).
 
 ---
 

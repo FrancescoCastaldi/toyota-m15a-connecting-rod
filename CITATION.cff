@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software or technical design dataset in your research or coursework, please cite it as below."
-title: "Analytical Sizing, Dynamic Analysis, and CAD/FEM Design of an Internal Combustion Engine Connecting Rod for Toyota Yaris Mk4"
+title: "Toyota M15A Connecting Rod Design: Structural Kinematics, Fatigue & ISO GPS CAD Package"
 version: 1.0.0
 date-released: 2026-08-15
-repository-code: "https://github.com/academic-projects/toyota-yaris-mk4-connecting-rod-design"
+url: "https://github.com/FrancescoCastaldi/toyota-m15a-connecting-rod"
+repository-code: "https://github.com/FrancescoCastaldi/toyota-m15a-connecting-rod"
 license: MIT
 keywords:
   - connecting-rod
