@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+\geometry{
+    a4paper,
+    total={180mm,260mm},
+    left=15mm,
+    top=18mm,
+}
+
+\titleformat{\section}{\large\bfseries\color{blue!70!black}}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{gray!40!black}}{\thesubsection}{1em}{}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{SCHEDA TECNICA DI PRODUZIONE E CONTROLLO QUALITÀ}}\\[3mm]
+    {\large \textbf{BIELLA FORGIATA MOTORE TOYOTA YARIS MK4 (M15A 1.5L DYNAMIC FORCE)}}\\[2mm]
+    {\small \textbf{Codice Disegno:} TY-M15A-ROD-001-REV0 \quad | \quad \textbf{Materiale:} Acciaio 42CrMo4 Bonificato (290--320 HB)}
+\end{center}
+
+\vspace{2mm}
+\hrule height 1.5pt
+\vspace{4mm}
+
+\section{Specifiche Geometriche, Tolleranze Dimensionali e Rugosità}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Elemento Geometrico} & \textbf{Quota Nominale} & \textbf{Tolleranza} & \textbf{Limiti (Min / Max)} & \textbf{Rugosità $Ra$} & \textbf{GD\&T / Note} \\ \midrule
+\textbf{Interasse Biella ($L$)} & $\SI{145.00}{\milli\meter}$ & $\pm \SI{0.020}{\milli\meter}$ & $144.980 \div 145.020$ & -- & CMM 3D \\
+\textbf{Foro Piede ($d_{se}$)} & $\varnothing \SI{22.000}{\milli\meter}$ & \textbf{H6} ($+0.013 / 0$) & $22.000 \div 22.013$ & $\SI{0.4}{\micro\meter}$ & Cilindricità $\le \SI{0.003}{\milli\meter}$ \\
+\textbf{Spessore Piede ($B_{se}$)} & $\SI{20.00}{\milli\meter}$ & \textbf{h7} ($0 / -0.021$) & $19.979 \div 20.000$ & $\SI{0.8}{\micro\meter}$ & Planarità $\le \SI{0.005}{\milli\meter}$ \\
+\textbf{Foro Testa ($d_{be}$)} & $\varnothing \SI{44.000}{\milli\meter}$ & \textbf{H6} ($+0.016 / 0$) & $44.000 \div 44.016$ & $\SI{0.4}{\micro\meter}$ & Cilindricità $\le \SI{0.005}{\milli\meter}$ \\
+\textbf{Spessore Testa ($B_{be}$)} & $\SI{20.00}{\milli\meter}$ & \textbf{h7} ($0 / -0.021$) & $19.979 \div 20.000$ & $\SI{0.8}{\micro\meter}$ & Planarità $\le \SI{0.005}{\milli\meter}$ \\
+\textbf{Altezza Fusto ($H$)} & $\SI{24.50}{\milli\meter}$ & $\pm \SI{0.10}{\milli\meter}$ & $24.40 \div 24.60$ & $\SI{1.6}{\micro\meter}$ & Pallinato \\
+\textbf{Larghezza Ali ($B$)} & $\SI{13.50}{\milli\meter}$ & $\pm \SI{0.10}{\milli\meter}$ & $13.40 \div 13.60$ & $\SI{1.6}{\micro\meter}$ & Pallinato \\
+\textbf{Spessore Anima ($s$)} & $\SI{3.20}{\milli\meter}$ & $\pm \SI{0.10}{\milli\meter}$ & $3.10 \div 3.30$ & $\SI{1.6}{\micro\meter}$ & Simmetria $\le \SI{0.08}{\milli\meter}$ \\
+\textbf{Spessore Ali ($t$)} & $\SI{4.00}{\milli\meter}$ & $\pm \SI{0.10}{\milli\meter}$ & $3.90 \div 4.10$ & $\SI{1.6}{\micro\meter}$ & Fresato CNC \\
+\textbf{Interasse Viti ($i_{viti}$)} & $\SI{62.00}{\milli\meter}$ & $\pm \SI{0.03}{\milli\meter}$ & $61.97 \div 62.03$ & $\SI{1.6}{\micro\meter}$ & 2x M8x1.0-6H \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tolleranze Geometriche Fondamentali (GD\&T)}
+\begin{itemize}
+    \item \textbf{Parallelismo Assi Testa--Piede}: $\le \SI{0.010}{\milli\meter}$ su lunghezza di riferimento di $\SI{100.0}{\milli\meter}$.
+    \item \textbf{Svergolamento Assi}: $\le \SI{0.012}{\milli\meter}$ su $\SI{100.0}{\milli\meter}$.
+    \item \textbf{Massa complessiva}: $420.0 \pm \SI{1.0}{\gram}$ (ripartizione testa/piede entro $\pm \SI{0.5}{\gram}$ per serie motore).
+\end{itemize}
+
+\section{Ciclo Tecnologico di Fabbricazione (Routing Sheet)}
+\begin{enumerate}
+    \item \textbf{Stampaggio a caldo}: Acciaio 42CrMo4 a $T = \SI{1180}{\celsius}$ su pressa eccentrica con sbavatura a caldo.
+    \item \textbf{Bonifica}: Tempra in olio a $\SI{850}{\celsius}$ + Rinvenimento a $\SI{590}{\celsius}$ per 120 min ($290 \div 320\text{ HB}$, $R_m \ge \SI{1000}{\mega\pascal}$).
+    \item \textbf{Pallinatura (Shot Peening)}: Sfere S230, intensità Almen $0.28 \div 0.32\text{ mm A}$, copertura $200\%$.
+    \item \textbf{Lavorazione CNC 5 assi}: Rettifica spallamenti, fresatura cave fusto a doppio T, foratura/maschiatura 2x M8x1.0.
+    \item \textbf{Fratturazione guidata (Fracture-Splitting)}: Intaglio laser a V + distacco idraulico per separazione cappello.
+    \item \textbf{Serraggio viti}: 2x M8x1.0 cl. 12.9 a coppia $M_t = \SI{35.2}{\newton\meter}$.
+    \item \textbf{Alesatura di precisione a cappello chiuso}: Foro testa $\varnothing \SI{44.000}{\milli\meter}$ H6 ($Ra = \SI{0.4}{\micro\meter}$), piantaggio boccola CuSn8P e alesatura foro piede $\varnothing \SI{22.000}{\milli\meter}$ H6 ($Ra = \SI{0.2}{\micro\meter}$).
+    \item \textbf{Collaudo finale}: Controllo magnetoscopico MT al $100\%$, scansione CMM 3D e bilanciamento masse.
+\end{enumerate}
+
+\end{document}
