@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toyota M15A Connecting Rod — Progettazione CAD & Ingegneria Meccanica</title>
+  <meta name="description" content="Progettazione esecutiva, calcolo cinematico/dinamico, verifiche a fatica e messa in tavola CAD ISO GPS della biella per Toyota Yaris Mk4 (Motore 1.5L Dynamic Force M15A).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>Toyota M15A Engineering</span>
+      <span class="brand-badge">ISO GPS</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#3d-studio">Studio 3D</a></li>
+      <li><a href="#drawing">Tavola Tecnica</a></li>
+      <li><a href="#calculator">Calcolatore</a></li>
+      <li><a href="#bom">Distinta Base</a></li>
+      <li><a href="#plots">Grafici Dinamici</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cad/tavola_tecnica_master_da_stampare.pdf" target="_blank" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        PDF Stampa
+      </a>
+      <a href="https://github.com/FrancescoCastaldi/toyota-m15a-connecting-rod" target="_blank" class="btn btn-secondary">
+        GitHub
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-badge">
+        <span>🚀 Motore 1.5L Dynamic Force (Yaris Mk4 - XP210)</span>
+      </div>
+      <h1>Progettazione & Messa in Tavola CAD della Biella M15A</h1>
+      <p>
+        Suite completa di calcolo cinematico/dinamico, dimensionamento a fatica infinita (Haigh/Goodman), verifica a carico di punta (Rankine), bulloneria VDI 2230 e modellazione CAD 2D/3D con standard ISO GPS.
+      </p>
+      <div class="hero-actions">
+        <a href="#3d-studio" class="btn btn-primary">Apri Studio 3D Interattivo</a>
+        <a href="cad/tavola_tecnica_master_da_stampare.pdf" target="_blank" class="btn btn-secondary">Scarica Tavola ISO A2 (PDF)</a>
+        <a href="cad/tavola_tecnica_completa_esploso_e_dettagli.dxf" download class="btn btn-secondary">Scarica Master DXF 2D</a>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Carico Assiale Max (Fc)</div>
+          <div class="kpi-val">30.71 kN</div>
+          <div class="kpi-sub">Compressione @ PMS (9.0 MPa)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Fattore Sicurezza Fatica</div>
+          <div class="kpi-val">1.84</div>
+          <div class="kpi-sub">Criterio Haigh (Vita Infinita > 10⁷)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Carico di Punta (Rankine)</div>
+          <div class="kpi-val">3.11</div>
+          <div class="kpi-sub">Stabilità nel piano trasversale</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Massa Totale Assieme</div>
+          <div class="kpi-val">440.0 g</div>
+          <div class="kpi-sub">7 Componenti assemblati (±1 g)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3D Studio Section -->
+    <section id="3d-studio" class="studio-section">
+      <div class="section-header">
+        <h2 class="section-title">Studio 3D Parametrico & Vista Esplosa</h2>
+        <p class="section-desc">Ispeziona l'assieme solido a 5 componenti con rendering shader metallico e cursore di scorrimento per la vista esplosa.</p>
+      </div>
+
+      <div class="viewer-wrapper">
+        <div id="canvas-container"></div>
+        <div class="viewer-sidebar">
+          
+          <div class="control-group">
+            <div class="control-title">
+              <span>Vista Esplosa</span>
+              <span id="explode-val" class="slider-badge">0%</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" min="0" max="100" value="0" oninput="onExplodeSlider(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-title">Visibilità Componenti</div>
+            <div class="parts-toggles">
+              <div class="part-toggle-item" onclick="togglePart('body', this)">
+                <div><span class="part-dot" style="background:#94a3b8"></span>Corpo Biella (42CrMo4)</div>
+                <span style="color:#64748b;font-size:0.7rem">ON</span>
+              </div>
+              <div class="part-toggle-item" onclick="togglePart('cap', this)">
+                <div><span class="part-dot" style="background:#78909c"></span>Cappello Cracked (42CrMo4)</div>
+                <span style="color:#64748b;font-size:0.7rem">ON</span>
+              </div>
+              <div class="part-toggle-item" onclick="togglePart('bolts', this)">
+                <div><span class="part-dot" style="background:#263238"></span>2x Viti M8x1.0 cl. 12.9</div>
+                <span style="color:#64748b;font-size:0.7rem">ON</span>
+              </div>
+              <div class="part-toggle-item" onclick="togglePart('bearings', this)">
+                <div><span class="part-dot" style="background:#06b6d4"></span>2x Semibronzine Trimateriale</div>
+                <span style="color:#64748b;font-size:0.7rem">ON</span>
+              </div>
+              <div class="part-toggle-item" onclick="togglePart('bushing', this)">
+                <div><span class="part-dot" style="background:#f59e0b"></span>Boccola Piede (CuSn8P)</div>
+                <span style="color:#64748b;font-size:0.7rem">ON</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:auto;">
+            <button class="btn btn-secondary" style="flex:1" onclick="resetCamera()">Centra Vista</button>
+            <button class="btn btn-secondary" style="flex:1" onclick="toggleAutoRotate()">Auto-Rotazione</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Master Technical Drawing Showcase -->
+    <section id="drawing" class="drawing-showcase">
+      <div class="section-header">
+        <h2 class="section-title">Tavola Tecnica Esecutiva ISO GPS (Formato A2)</h2>
+        <p class="section-desc">Disegno tecnico 2D esecutivo conforme a ISO 128, ISO 129, ISO 1101 (GD&T) e ISO 5459 (Datums A, B, C).</p>
+      </div>
+
+      <div class="drawing-img-container">
+        <img src="img/tavola_tecnica_quotata_completa.png" alt="Tavola Tecnica Master ISO GPS Biella Toyota M15A">
+      </div>
+
+      <div class="download-strip">
+        <a href="cad/tavola_tecnica_master_da_stampare.pdf" target="_blank" class="btn btn-primary">📄 Scarica PDF Stampabile A3/A4</a>
+        <a href="cad/tavola_tecnica_completa_esploso_e_dettagli.dxf" download class="btn btn-secondary">📐 Scarica Master DXF 2D</a>
+        <a href="cad/assieme_biella_completo.stl" download class="btn btn-secondary">🧊 Scarica Assieme Completo 3D (.STL)</a>
+        <a href="cad/parts/corpo_biella.stl" download class="btn btn-secondary">📦 Singoli STL Componenti</a>
+      </div>
+    </section>
+
+    <!-- Interactive Kinematics & Sizing Calculator -->
+    <section id="calculator">
+      <div class="section-header">
+        <h2 class="section-title">Calcolatore Cinematico & Strutturale in Tempo Reale</h2>
+        <p class="section-desc">Modifica i parametri operativi del motore per ricalcolare istantaneamente le sollecitazioni sul fusto e i coefficienti di sicurezza.</p>
+      </div>
+
+      <div class="calc-grid">
+        <div>
+          <div class="input-field">
+            <label>Regime di Rotazione Massimo (rpm)</label>
+            <input type="number" id="calc-rpm" value="6600" step="100" oninput="calculateEngineering()">
+          </div>
+          <div class="input-field">
+            <label>Pressione di Picco Combustione (bar)</label>
+            <input type="number" id="calc-pmax" value="90" step="5" oninput="calculateEngineering()">
+          </div>
+          <div class="input-field">
+            <label>Alesaggio Cilindro (mm)</label>
+            <input type="number" id="calc-bore" value="80.5" step="0.5" oninput="calculateEngineering()">
+          </div>
+          <div class="input-field">
+            <label>Corsa Pistone (mm)</label>
+            <input type="number" id="calc-stroke" value="97.6" step="0.5" oninput="calculateEngineering()">
+          </div>
+          <div class="input-field">
+            <label>Interasse Biella (mm)</label>
+            <input type="number" id="calc-rod-l" value="145.0" step="1.0" oninput="calculateEngineering()">
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="res-row">
+            <span>Forza di Compressione Max (Fc):</span>
+            <span id="res-fcomp" class="res-val">30.71 kN</span>
+          </div>
+          <div class="res-row">
+            <span>Forza di Trazione d'Inerzia Max (Ft):</span>
+            <span id="res-ften" class="res-val">15.58 kN</span>
+          </div>
+          <div class="res-row">
+            <span>Tensione Nominale Fusto (σ):</span>
+            <span id="res-sigma" class="res-val">191.0 MPa</span>
+          </div>
+          <div class="res-row">
+            <span>Sicurezza allo Snervamento (nyield):</span>
+            <span id="res-yield" class="res-val">3.27</span>
+          </div>
+          <div class="res-row">
+            <span>Sicurezza a Fatica Haigh (nHaigh):</span>
+            <span id="res-haigh" class="res-val">1.84</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOM Table Section -->
+    <section id="bom" style="margin:60px 0;">
+      <div class="section-header">
+        <h2 class="section-title">Distinta Base Componenti (Bill of Materials)</h2>
+        <p class="section-desc">Distinta parti normalizzata ISO con materiali, processi tecnologici e quote di tolleranza.</p>
+      </div>
+
+      <div class="bom-table-wrapper">
+        <table class="bom-table">
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Denominazione Componente</th>
+              <th>Codice Parte</th>
+              <th>Q.tà</th>
+              <th>Materiale</th>
+              <th>Processo Produttivo</th>
+              <th>Massa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pos-tag">1</span></td>
+              <td><strong>Corpo Biella</strong> (Connecting Rod Body)</td>
+              <td><code>TY-M15A-ROD-001</code></td>
+              <td>1</td>
+              <td>42CrMo4 Bonificato (290-320 HB)</td>
+              <td>Stampaggio a caldo + Shot Peening + CNC 5 assi</td>
+              <td>282.0 g</td>
+            </tr>
+            <tr>
+              <td><span class="pos-tag">2</span></td>
+              <td><strong>Cappello Biella</strong> (Connecting Rod Cap)</td>
+              <td><code>TY-M15A-ROD-002</code></td>
+              <td>1</td>
+              <td>42CrMo4 (Cracked)</td>
+              <td>Fratturazione guidata (*Fracture-Splitting*)</td>
+              <td>102.0 g</td>
+            </tr>
+            <tr>
+              <td><span class="pos-tag">3</span></td>
+              <td><strong>Viti di Biella M8x1.0</strong> (Cap Bolts)</td>
+              <td><code>TY-M15A-BLT-003</code></td>
+              <td>2</td>
+              <td>34CrNiMo6 Classe 12.9</td>
+              <td>Formatura a freddo + Rullatura filetti + Gambo scaricato</td>
+              <td>18.0 g</td>
+            </tr>
+            <tr>
+              <td><span class="pos-tag">4</span></td>
+              <td><strong>Semibronzine Testa</strong> (Bearing Shells)</td>
+              <td><code>TY-M15A-BRG-004</code></td>
+              <td>2</td>
+              <td>Trimateriale AlSn20 / CuPb24Sn / C10</td>
+              <td>Calandratura da nastro bimetallico + Tacca fermo</td>
+              <td>24.0 g</td>
+            </tr>
+            <tr>
+              <td><span class="pos-tag">5</span></td>
+              <td><strong>Boccola Piede Spinotto</strong> (Pin Bushing)</td>
+              <td><code>TY-M15A-BSH-005</code></td>
+              <td>1</td>
+              <td>Bronzo Sinterizzato CuSn8P</td>
+              <td>Sinterizzazione + Piantaggio criogenico p6/H7 + Fori olio</td>
+              <td>14.0 g</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Plots Section -->
+    <section id="plots" style="margin:60px 0;">
+      <div class="section-header">
+        <h2 class="section-title">Diagrammi Dinamici & Verifiche Analitiche</h2>
+        <p class="section-desc">Grafici generati dalla pipeline di calcolo su cinematica 720°, ciclo gas, diagramma di Haigh e instabilità a carico di punta.</p>
+      </div>
+
+      <div class="plots-grid">
+        <div class="plot-card">
+          <img src="img/indicator_diagram_and_kinematics.png" alt="Cinematica e Diagramma Indicatore">
+          <div class="plot-info">
+            <div class="plot-title">Cinematica & Diagramma Indicatore 720°</div>
+            <div class="plot-desc">Andamento pressione gas, accelerazioni pistone e forza assiale sul fusto.</div>
+          </div>
+        </div>
+        <div class="plot-card">
+          <img src="img/haigh_diagram.png" alt="Diagramma di Haigh a Fatica">
+          <div class="plot-info">
+            <div class="plot-title">Diagramma di Haigh & Goodman</div>
+            <div class="plot-desc">Verifica a fatica infinita per N > 10⁷ cicli con margine di sicurezza n = 1.84.</div>
+          </div>
+        </div>
+        <div class="plot-card">
+          <img src="img/safety_factors_summary.png" alt="Riepilogo Fattori di Sicurezza">
+          <div class="plot-info">
+            <div class="plot-title">Quadro Coefficienti di Sicurezza</div>
+            <div class="plot-desc">Confronto dei margini di sicurezza su fusto, bulloni, bronzine e instabilità.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation Box -->
+    <section style="margin:50px 0;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:1rem;font-weight:700">Citazione Accademica BibTeX</h3>
+        <button class="btn btn-secondary" onclick="copyCitation()">Copia BibTeX</button>
+      </div>
+      <pre style="font-family:var(--font-mono);font-size:0.8rem;color:#94a3b8;overflow-x:auto;">@software{castaldi2026toyota_m15a_rod,
+  author = {Francesco Castaldi},
+  title = {Toyota M15A Connecting Rod Design: Structural Kinematics, Fatigue & ISO GPS CAD Package},
+  year = {2026},
+  publisher = {GitHub},
+  url = {https://github.com/FrancescoCastaldi/toyota-m15a-connecting-rod}
+}</pre>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Francesco Castaldi — Progetto Meccanico Accademico. Rilasciato sotto licenza MIT.</p>
+      <p style="margin-top:6px;">
+        <a href="https://github.com/FrancescoCastaldi/toyota-m15a-connecting-rod" target="_blank">Repository GitHub</a> • 
+        <a href="cad/tavola_tecnica_master_da_stampare.pdf" target="_blank">Documento PDF Ufficiale</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
